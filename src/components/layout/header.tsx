@@ -20,19 +20,19 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full bg-primary border-b border-primary/20 shadow-soft pattern-texture">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
-        <Link href="/" className="flex items-center gap-2">
-          <span className="font-heading text-xl font-bold text-text-onPrimary tracking-tight">
+      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-6 lg:px-8">
+        <Link href="/" className="flex items-center gap-2 py-1">
+          <span className="font-heading text-[1.25rem] font-bold text-text-onPrimary tracking-[-0.02em]">
             Maahaar
           </span>
         </Link>
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden md:flex items-center gap-10">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               className={cn(
-                'text-sm font-medium text-text-onPrimary/90 hover:text-text-onPrimary transition-colors',
+                'text-[0.9375rem] font-medium text-text-onPrimary/88 hover:text-text-onPrimary transition-colors duration-200',
                 pathname === link.href && 'text-text-onPrimary font-semibold'
               )}
             >
@@ -40,11 +40,11 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <div className="flex items-center gap-3">
-          <Link href="/customer/cart" className="relative inline-flex items-center justify-center w-10 h-10 rounded-maahaar text-text-onPrimary hover:bg-white/10 transition-colors">
-            <ShoppingCart className="w-5 h-5" />
+        <div className="flex items-center gap-2">
+          <Link href="/customer/cart" className="relative inline-flex items-center justify-center w-11 h-11 rounded-maahaar text-text-onPrimary hover:bg-white/10 transition-colors duration-200">
+            <ShoppingCart className="w-5 h-5" strokeWidth={1.75} />
             {cartCount > 0 && (
-              <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] rounded-full bg-surface text-primary text-xs font-bold flex items-center justify-center px-1">
+              <span className="absolute top-1 right-1 min-w-[20px] h-5 rounded-full bg-surface text-primary text-[0.75rem] font-semibold flex items-center justify-center px-1.5">
                 {cartCount}
               </span>
             )}
@@ -52,14 +52,14 @@ export function Header() {
           <Button
             variant="secondary"
             size="sm"
-            className="border-text-onPrimary/50 text-text-onPrimary hover:bg-white/10"
+            className="border-text-onPrimary/40 text-text-onPrimary hover:bg-white/10 hover:border-text-onPrimary/60"
             asChild
           >
             <Link href="/login">Login</Link>
           </Button>
           <Button
             size="sm"
-            className="bg-surface text-primary hover:bg-surface/90"
+            className="bg-surface text-primary hover:bg-white hover:shadow-medium"
             asChild
           >
             <Link href="/customer/menu">Order Now</Link>
